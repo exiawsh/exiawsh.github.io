@@ -75,14 +75,14 @@ redirect_from:
 
 <p>These representations run inside <strong>Cosmos&nbsp;3</strong>, <strong>Isaac GR00T N1.6</strong>, <strong>Vesta</strong>, <strong>Nemotron&nbsp;3 Nano Omni</strong> and <strong>Nemotron&nbsp;3.5 Super</strong>, as well as <strong>Autoware</strong> and <strong>TensorRT on DRIVE</strong>. Next, I aim to unify objects, geometry, and time into a single compact world state that VLA policies can plan on and check against reality over long horizons.</p>
 
-<div class="metrics">
-  <div class="metric"><b>2,400+</b><span><i class="fas fa-book-open"></i> Citations</span></div>
-  <div class="metric"><b>17</b><span>h-index</span></div>
-  <div class="metric"><b>19</b><span>i10-index</span></div>
-  <div class="metric"><b>7</b><span>First / co-first author</span></div>
-  <div class="metric"><b>27</b><span>Papers &amp; reports</span></div>
+<h2><i class="fas fa-route"></i> Research route</h2>
+<div class="route">
+  <div class="route__step"><span class="route__when">2023</span><b>Sparse 3D perception</b><span>StreamPETR &middot; Far3D</span></div>
+  <div class="route__step"><span class="route__when">2024</span><b>Language for driving</b><span>OmniDrive &middot; Hydra-MDP</span></div>
+  <div class="route__step"><span class="route__when">2025</span><b>VLM foundations</b><span>Eagle&nbsp;2.5 &middot; GR00T</span></div>
+  <div class="route__step"><span class="route__when">2026</span><b>Ground anything</b><span>LocateAnything &middot; WorldGround3D</span></div>
+  <div class="route__step route__step--next"><span class="route__when">Next</span><b>Compact world state</b><span>for long-horizon VLA</span></div>
 </div>
-<p class="metrics-src">source: <a href="https://scholar.google.com/citations?user=7TWugs4AAAAJ&amp;hl=en">Google Scholar</a>, Oct 2026</p>
 
 <div class="interests">
   <span class="interest"><i class="fas fa-layer-group"></i> Efficient World Representation</span>
@@ -97,7 +97,7 @@ redirect_from:
   <li><span class="date">2026.10</span><i class="fas fa-compass"></i> Released <a href="https://arxiv.org/abs/2610.18829">OmniCompass</a>, a holistic benchmark for omni-modal video grounding and understanding.</li>
   <li><span class="date">2026</span><i class="fas fa-star"></i> <a href="https://arxiv.org/abs/2605.27365">LocateAnything</a> accepted to <strong>ECCV 2026</strong>; DepthMaster accepted to <strong>NeurIPS 2026</strong>.</li>
   <li><span class="date">2026.06</span><i class="fas fa-robot"></i> <a href="https://arxiv.org/abs/2606.20905">Vesta</a> and <a href="https://arxiv.org/abs/2606.02800">Cosmos&nbsp;3</a> are out, with grounding, spatial-understanding and robotics data from my work.</li>
-  <li><span class="date">2026.05</span><i class="fas fa-trophy"></i> <a href="https://huggingface.co/papers/2605.27365">LocateAnything</a> is the Hugging Face <strong>#1 Paper of the Day</strong>, with <strong>1M+ downloads</strong> in its first month.</li>
+  <li><span class="date">2026.05</span><i class="fas fa-trophy"></i> <a href="https://huggingface.co/papers/2605.27365">LocateAnything</a> is the Hugging Face <strong>#1 Paper of the Day</strong>.</li>
   <li><span class="date">2026.04</span><i class="fas fa-microchip"></i> <a href="https://arxiv.org/abs/2604.24954">Nemotron&nbsp;3 Nano Omni</a> released, with visual grounding and GUI understanding from LocateAnything.</li>
   <li><span class="date">2026</span><i class="fas fa-star"></i> Four papers accepted to <strong>CVPR 2026</strong>: <a href="https://arxiv.org/abs/2507.13353">VideoITG</a> (<strong>Highlight</strong>), <a href="https://arxiv.org/abs/2602.11124">PhyCritic</a>, <a href="https://arxiv.org/abs/2511.20648">LocateAnything3D</a> and VOSR.</li>
   <li><span class="date">2025.09</span><i class="fas fa-star"></i> Two papers accepted to <strong>NeurIPS 2025</strong> (Eagle&nbsp;2.5, DP<sup>2</sup>O-SR).</li>
@@ -118,7 +118,7 @@ redirect_from:
       <div class="fw-tags"><span class="tag">ECCV 2026</span><span class="tag tag--blue">1st author</span><span class="tag tag--hot"><i class="fas fa-fire"></i> HF #1 Paper of the Day</span></div>
       <h3 class="fw-title"><a href="https://arxiv.org/abs/2605.27365">LocateAnything: Fast and High-Quality Vision-Language Grounding with Parallel Box Decoding</a></h3>
       <p class="fw-desc">A unified grounding model across natural images, robotics, driving, GUIs, and documents. <strong>Parallel Box Decoding</strong> decodes each box or point as a single unit (~2.5&times; faster than the strongest unified model), trained on <strong>LocateAnything-Data</strong> (12M images, 138M queries).</p>
-      <p class="fw-desc"><i class="fas fa-download"></i> <strong>1M+ downloads</strong> in one month. Powers grounding in <strong>Nemotron&nbsp;3 Nano Omni</strong> and <strong>Vesta</strong>, and forms the majority of the 2D grounding SFT corpus of <strong>Cosmos&nbsp;3</strong>. Community ports: WebGPU, C++/ggml (LocalAI), GGUF, ComfyUI.</p>
+      <p class="fw-desc">Powers grounding in <strong>Nemotron&nbsp;3 Nano Omni</strong> and <strong>Vesta</strong>, and forms the majority of the 2D grounding SFT corpus of <strong>Cosmos&nbsp;3</strong>. Community ports: WebGPU, C++/ggml (LocalAI), GGUF, ComfyUI.</p>
       <div class="fw-links"><a href="https://arxiv.org/abs/2605.27365"><i class="fas fa-file-alt"></i> Paper</a><a href="https://huggingface.co/papers/2605.27365"><i class="fas fa-external-link-alt"></i> Hugging Face</a></div>
     </div>
   </div>
@@ -196,9 +196,9 @@ redirect_from:
   <div class="fw-card">
     <a class="fw-media" href="https://arxiv.org/abs/2303.11926"><img src="images/StreamPETR.png" alt="StreamPETR" loading="lazy"></a>
     <div class="fw-body">
-      <div class="fw-tags"><span class="tag">ICCV 2023</span><span class="tag tag--blue">1st author</span><span class="tag tag--hot">630+ citations</span></div>
+      <div class="fw-tags"><span class="tag">ICCV 2023</span><span class="tag tag--blue">1st author</span></div>
       <h3 class="fw-title"><a href="https://arxiv.org/abs/2303.11926">StreamPETR: Object-Centric Temporal Modeling for Multi-View 3D Detection</a></h3>
-      <p class="fw-desc">800+ GitHub stars; followed by Sparse4Dv2/v3, StreamMapNet, and DriveTransformer. Integrated into <a href="https://github.com/autowarefoundation/autoware_universe/tree/main/perception/autoware_camera_streampetr"><strong>Autoware</strong></a> as its first camera-only 3D detection node, and released by NVIDIA as a <a href="https://github.com/NVIDIA/DL4AGX/tree/master/AV-Solutions/streampetr-trt"><strong>TensorRT reference for DRIVE Orin</strong></a>.</p>
+      <p class="fw-desc">Followed by Sparse4Dv2/v3, StreamMapNet, and DriveTransformer. Integrated into <a href="https://github.com/autowarefoundation/autoware_universe/tree/main/perception/autoware_camera_streampetr"><strong>Autoware</strong></a> as its first camera-only 3D detection node, and released by NVIDIA as a <a href="https://github.com/NVIDIA/DL4AGX/tree/master/AV-Solutions/streampetr-trt"><strong>TensorRT reference for DRIVE Orin</strong></a>.</p>
       <div class="fw-links"><a href="https://arxiv.org/abs/2303.11926"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/exiawsh/StreamPETR"><i class="fab fa-github"></i> Code</a></div>
     </div>
   </div>
@@ -206,7 +206,7 @@ redirect_from:
   <div class="fw-card fw-card--wide">
     <a class="fw-media" href="https://arxiv.org/abs/2405.01533"><img src="images/omnidrive.png" alt="OmniDrive" loading="lazy"></a>
     <div class="fw-body">
-      <div class="fw-tags"><span class="tag">CVPR 2025</span><span class="tag tag--blue">1st author</span><span class="tag tag--hot">410+ citations</span></div>
+      <div class="fw-tags"><span class="tag">CVPR 2025</span><span class="tag tag--blue">1st author</span></div>
       <h3 class="fw-title"><a href="https://arxiv.org/abs/2405.01533">OmniDrive: A Holistic Vision-Language Dataset for Autonomous Driving with Counterfactual Reasoning</a></h3>
       <p class="fw-desc">A 3D-grounded driving VLM with a counterfactual &ldquo;what-if&rdquo; data pipeline. NVlabs released <a href="https://github.com/NVlabs/OmniDrive/blob/main/deploy/README.md"><strong>TensorRT-LLM / Edge-LLM deployments on DRIVE AGX Thor</strong></a>; a foundation for the DriveLM Challenge.</p>
       <div class="fw-links"><a href="https://arxiv.org/abs/2405.01533"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/NVlabs/OmniDrive"><i class="fab fa-github"></i> Code</a></div>
@@ -242,7 +242,7 @@ redirect_from:
   <li>Zhenxin Li, <strong>Shihao Wang</strong>, Shiyi Lan, Zhiding Yu, Zuxuan Wu, Jose M. Alvarez. <a href="https://arxiv.org/abs/2503.12030">Hydra-NeXt: Robust Closed-Loop Driving with Open-Loop Training.</a> <span class="venue">ICCV 2025</span></li>
   <li>Yuhui Wu, Liyi Chen, Ruibin Li, <strong>Shihao Wang</strong>, Chenxi Xie, Lei Zhang. InsViE-1M: Effective Instruction-based Video Editing with Elaborate Dataset Construction. <span class="venue">ICCV 2025</span></li>
   <li>Xiaohui Jiang, Shuailin Li, Yingfei Liu, <strong>Shihao Wang</strong>, Fan Jia, Tiancai Wang, Lijin Han, Xiangyu Zhang. <a href="https://arxiv.org/abs/2308.09616">Far3D: Expanding the Horizon for Surround-View 3D Object Detection.</a> <span class="venue">AAAI 2024</span></li>
-  <li><strong>Shihao Wang</strong>, Yingfei Liu, Tiancai Wang, Ying Li, Xiangyu Zhang. <a href="https://arxiv.org/abs/2303.11926">Exploring Object-Centric Temporal Modeling for Efficient Multi-View 3D Object Detection (StreamPETR).</a> <span class="venue">ICCV 2023</span> <span class="tag">630+ citations</span></li>
+  <li><strong>Shihao Wang</strong>, Yingfei Liu, Tiancai Wang, Ying Li, Xiangyu Zhang. <a href="https://arxiv.org/abs/2303.11926">Exploring Object-Centric Temporal Modeling for Efficient Multi-View 3D Object Detection (StreamPETR).</a> <span class="venue">ICCV 2023</span></li>
   <li><strong>Shihao Wang</strong>, Xiaohui Jiang, Ying Li. Focal-PETR: Embracing Foreground for Efficient Multi-Camera 3D Object Detection. <span class="venue">IEEE T-IV 2023</span></li>
 </ol>
 

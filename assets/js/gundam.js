@@ -356,7 +356,7 @@
      -------------------------------------------------------------------------- */
   function initTilt() {
     if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    document.querySelectorAll(".fw-card, .pillar, .metric, .fm").forEach(function (el) {
+    document.querySelectorAll(".fw-card, .pillar, .route__step, .fm").forEach(function (el) {
       var glare = document.createElement("span");
       glare.className = "tilt-glare";
       el.appendChild(glare);
@@ -383,7 +383,7 @@
   function initReveal() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     var targets = document.querySelectorAll(
-      ".pillar, .metric, .fw-card, .fm, .xp, .paper-box"
+      ".pillar, .route__step, .fw-card, .fm, .xp, .paper-box"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

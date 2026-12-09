@@ -584,7 +584,7 @@ body.ntd .hero__title {
    ========================================================================== */
 .intro-lead { font-size: 1.08em; }
 .pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 1.3em 0; }
-.pillar, .metric, .interest, .fm, .fw-card, .paper-box {
+.pillar, .route__step, .interest, .fm, .fw-card, .paper-box {
   position: relative;
   background: linear-gradient(165deg, rgba(255,255,255,0.97) 0%, rgba(250,251,249,0.92) 45%, rgba(234,238,235,0.94) 100%);
   border: 1px solid var(--g-line);
@@ -595,7 +595,7 @@ body.ntd .hero__title {
     inset 0 -3px 0 rgba(22,25,29,0.05),
     inset -1px 0 0 rgba(22,25,29,0.04);
 }
-.featured, .pillars, .metrics, .fm-strip, .interests {
+.featured, .pillars, .route, .fm-strip, .interests {
   filter: drop-shadow(0 1px 1px rgba(22,25,29,0.07)) drop-shadow(0 10px 14px rgba(22,25,29,0.09));
 }
 .pillar { padding: 14px 16px; font-size: 0.95em; line-height: 1.55; clip-path: var(--g-clip); }
@@ -610,23 +610,31 @@ body.ntd .hero__title {
 .pillar h4 i { margin-right: 5px; }
 .pillar p { margin: 0; }
 
-.metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 1.6em 0 0.3em; }
-.metric { padding: 12px 14px 10px 18px; clip-path: var(--g-clip-sm); }
-.metric::before {
+/* research route: waypoints along a flight path */
+.route { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0.6em 0 1.2em; }
+.route::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; z-index: -1;
+  background: repeating-linear-gradient(90deg, var(--g-accent) 0 10px, transparent 10px 16px);
+  opacity: .55;
+}
+.route__step { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 12px 18px; clip-path: var(--g-clip-sm); }
+.route__step::before {
   content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;
   background: linear-gradient(180deg, var(--g-accent), var(--g-accent-2));
 }
-.metric::after {
+.route__step::after {
   content: ""; position: absolute; right: 8px; bottom: 8px; width: 10px; height: 10px;
   border-right: 2px solid var(--g-accent); border-bottom: 2px solid var(--g-accent); opacity: .5;
 }
-.metric b {
-  display: block; font-family: var(--g-head); font-size: 1.45em; font-weight: 800; line-height: 1.15; color: var(--g-deep);
-  text-shadow: 0 1px 0 #FFFFFF, 0 2px 0 color-mix(in srgb, var(--g-deep) 22%, transparent), 0 3px 0 color-mix(in srgb, var(--g-deep) 14%, transparent), 0 6px 10px rgba(22,25,29,0.12);
+.route__when { font-family: var(--g-mono); font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase; color: var(--g-yellow); }
+.route__step b {
+  font-family: var(--g-body); font-size: 1.02em; font-weight: 700; line-height: 1.25; color: var(--g-ink);
+  text-shadow: 0 1px 0 #FFFFFF;
 }
-.metric span { font-family: var(--g-mono); font-size: 0.66em; letter-spacing: 1px; color: var(--g-dim); text-transform: uppercase; }
-.metric span i { color: var(--g-accent-2); }
-.metrics-src { text-align: right; font-family: var(--g-mono); font-size: 0.7em; color: var(--g-dim); margin: 0 0 1em; }
+.route__step > span:last-child { font-size: 0.82em; line-height: 1.4; color: var(--g-dim); }
+.route__step--next { border-style: dashed; background: linear-gradient(165deg, #FFFFFF, color-mix(in srgb, var(--g-accent) 10%, #F4F5F3)); }
+.route__step--next .route__when { color: var(--g-accent); }
+.route__step--next .route__when::after { content: " \25B8"; animation: gPulse 1.6s ease-in-out infinite; }
 
 .interests { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.4em 0 0.6em; }
 .interest {
@@ -1020,11 +1028,11 @@ body.ntd .hero__type { -webkit-text-stroke-color: rgba(200, 50, 60, 0.2); }
 .g-reveal.in { opacity: 1; translate: none; }
 
 /* 3D tilt plates: --rx/--ry/--mx/--my are driven by the pointer in gundam.js */
-.fw-card, .pillar, .metric, .fm {
+.fw-card, .pillar, .route__step, .fm {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
   transition: transform .6s cubic-bezier(.2,.8,.2,1), border-color .22s ease, opacity .6s ease, translate .6s ease;
 }
-.fw-card:hover, .pillar:hover, .metric:hover, .fm:hover {
+.fw-card:hover, .pillar:hover, .route__step:hover, .fm:hover {
   --tz: 16px;
   transition-duration: .14s, .22s, .6s, .6s;
 }
@@ -1044,7 +1052,7 @@ body.ntd .hero__type { -webkit-text-stroke-color: rgba(200, 50, 60, 0.2); }
 @media (prefers-reduced-motion: reduce) {
   body::after, .author__avatar::after, #gundam-boot .boot-ring,
   .cp-bars i, .cp-radar::before, .cp-lamp.on, .cp-ticker span,
-  #ntd-aura, .cp-reticle::before, .hero__psy path, .hero__psy circle, .hero__rings i, .ms__scan, .hero__floor { animation: none !important; }
+  #ntd-aura, .cp-reticle::before, .hero__psy path, .hero__psy circle, .hero__rings i, .ms__scan, .hero__floor, .route__step--next .route__when::after { animation: none !important; }
   .hero__psy path.run { display: none; }
   .g-reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
@@ -1056,7 +1064,8 @@ body.ntd .hero__type { -webkit-text-stroke-color: rgba(200, 50, 60, 0.2); }
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 1024px) {
-  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .route::before { display: none; }
   .pillars, .fm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fw-card--wide { flex-direction: column; }
   .fw-card--wide .fw-media { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-right: none; border-bottom: 1px solid var(--g-line); }
@@ -1080,6 +1089,6 @@ body.ntd .hero__type { -webkit-text-stroke-color: rgba(200, 50, 60, 0.2); }
   .hero__title { white-space: normal; }
   .hero__strip { display: none; }
   .featured, .pillars { grid-template-columns: 1fr; }
-  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page__content h1 { font-size: 1.1em; }
 }
