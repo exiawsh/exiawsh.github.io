@@ -5,6 +5,7 @@
    - System boot sequence overlay
    - NT-D (Destroy Mode) toggle
    - Scroll reveal for sections & publication cards
+   - Hero depth parallax + pointer-driven 3D tilt on cards
    Self-contained, no dependencies. Respects prefers-reduced-motion.
    ========================================================================== */
 (function () {
@@ -327,6 +328,8 @@
       var r = hero.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5;
       var y = (e.clientY - r.top) / r.height - 0.5;
+      hero.style.setProperty("--hx", x.toFixed(3));
+      hero.style.setProperty("--hy", y.toFixed(3));
       imgs.forEach(function (img, k) {
         var d = k === 0 ? 1 : -1;
         img.style.setProperty("--px", (x * 18 * d).toFixed(1) + "px");
@@ -334,6 +337,8 @@
       });
     });
     hero.addEventListener("mouseleave", function () {
+      hero.style.setProperty("--hx", "0");
+      hero.style.setProperty("--hy", "0");
       imgs.forEach(function (img) { img.style.setProperty("--px", "0px"); img.style.setProperty("--py", "0px"); });
     });
   }
@@ -343,6 +348,32 @@
       var s = document.createElement("span");
       s.className = "scan";
       m.appendChild(s);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     5c. 3D TILT  ::  armour plates turn toward the cursor, with a light spot
+     -------------------------------------------------------------------------- */
+  function initTilt() {
+    if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.querySelectorAll(".fw-card, .pillar, .metric, .fm").forEach(function (el) {
+      var glare = document.createElement("span");
+      glare.className = "tilt-glare";
+      el.appendChild(glare);
+      var max = el.classList.contains("fw-card--wide") ? 4 : el.classList.contains("fw-card") ? 7 : 10;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--ry", ((x - 0.5) * max).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((0.5 - y) * max).toFixed(2) + "deg");
+        el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
     });
   }
 
@@ -376,6 +407,7 @@
     try { initCockpit(); } catch (e) {}
     try { initHeroFx(); } catch (e) {}
     try { initHangar(); } catch (e) {}
+    try { initTilt(); } catch (e) {}
     try { initReveal(); } catch (e) {}
     try { initBoot(); } catch (e) {}
   });

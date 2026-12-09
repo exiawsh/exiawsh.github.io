@@ -10,6 +10,7 @@ redirect_from:
 
 <div class="hero" id="hero">
   <div class="hero__grid"></div>
+  <div class="hero__floor" aria-hidden="true"></div>
   <div class="hero__type" aria-hidden="true">NEWTYPE</div>
   <svg class="hero__psy" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
     <path d="M330,90 L470,90 L520,140 L640,140"/>
@@ -67,8 +68,8 @@ redirect_from:
 
 <div class="pillars">
   <div class="pillar"><h4><i class="fas fa-cubes"></i> Sparse in space</h4><p><a href="https://arxiv.org/abs/2303.11926">StreamPETR</a> carries a 3D scene through time with a few hundred object queries instead of a dense BEV grid, matching LiDAR-based detectors at a fraction of the cost.</p></div>
-  <div class="pillar"><h4><i class="fas fa-bolt"></i> Parallel in output</h4><p><a href="https://arxiv.org/abs/2605.27365">LocateAnything</a> decodes boxes in parallel rather than token by token, across images, robotics, GUIs, and documents; <a href="https://arxiv.org/abs/2511.20648">LocateAnything3D</a> extends this to 3D.</p></div>
-  <div class="pillar"><h4><i class="fas fa-film"></i> Selective in time</h4><p><a href="https://arxiv.org/abs/2507.13353">VideoITG</a> keeps only the frames an instruction needs.</p></div>
+  <div class="pillar"><h4><i class="fas fa-bolt"></i> Parallel in output</h4><p><a href="https://arxiv.org/abs/2605.27365">LocateAnything</a> decodes boxes in parallel rather than token by token, across images, robotics, GUIs, and documents; <a href="https://arxiv.org/abs/2511.20648">LocateAnything3D</a> and <a href="https://arxiv.org/abs/2612.11709">WorldGround3D</a> extend this to metric 3D boxes for any prompt.</p></div>
+  <div class="pillar"><h4><i class="fas fa-film"></i> Selective in time</h4><p><a href="https://arxiv.org/abs/2507.13353">VideoITG</a> keeps only the frames an instruction needs; <a href="https://arxiv.org/abs/2610.18829">OmniCompass</a> tests <em>when</em>, <em>where</em> and <em>what</em> across sight and sound.</p></div>
   <div class="pillar"><h4><i class="fas fa-route"></i> Ready for action</h4><p><a href="https://arxiv.org/abs/2405.01533">OmniDrive</a> and <a href="https://arxiv.org/abs/2406.06978">Hydra-MDP</a> plan directly on these representations; <a href="https://arxiv.org/abs/2602.11124">PhyCritic</a> checks that they are physically correct.</p></div>
 </div>
 
@@ -78,8 +79,8 @@ redirect_from:
   <div class="metric"><b>2,400+</b><span><i class="fas fa-book-open"></i> Citations</span></div>
   <div class="metric"><b>17</b><span>h-index</span></div>
   <div class="metric"><b>19</b><span>i10-index</span></div>
-  <div class="metric"><b>6</b><span>First / co-first author</span></div>
-  <div class="metric"><b>26</b><span>Papers &amp; reports</span></div>
+  <div class="metric"><b>7</b><span>First / co-first author</span></div>
+  <div class="metric"><b>27</b><span>Papers &amp; reports</span></div>
 </div>
 <p class="metrics-src">source: <a href="https://scholar.google.com/citations?user=7TWugs4AAAAJ&amp;hl=en">Google Scholar</a>, Oct 2026</p>
 
@@ -92,7 +93,8 @@ redirect_from:
 <span class="anchor" id="news"></span>
 <h1><span class="sec-no"></span><i class="fas fa-fire"></i> News</h1>
 <ul class="news">
-  <li><span class="date">2026.10</span><i class="fas fa-file-alt"></i> Released <a href="https://arxiv.org/abs/2610.18829">OmniCompass</a>, a holistic benchmark for omni-modal video grounding and understanding.</li>
+  <li><span class="date">2026.12</span><i class="fas fa-cube"></i> Released <a href="https://huggingface.co/papers/2612.11709">WorldGround3D</a>, any-prompt monocular 3D grounding in the wild, together with WorldGround3D-1M and the human-reviewed WorldGround3D-Bench.</li>
+  <li><span class="date">2026.10</span><i class="fas fa-compass"></i> Released <a href="https://arxiv.org/abs/2610.18829">OmniCompass</a>, a holistic benchmark for omni-modal video grounding and understanding.</li>
   <li><span class="date">2026</span><i class="fas fa-star"></i> <a href="https://arxiv.org/abs/2605.27365">LocateAnything</a> accepted to <strong>ECCV 2026</strong>; DepthMaster accepted to <strong>NeurIPS 2026</strong>.</li>
   <li><span class="date">2026.06</span><i class="fas fa-robot"></i> <a href="https://arxiv.org/abs/2606.20905">Vesta</a> and <a href="https://arxiv.org/abs/2606.02800">Cosmos&nbsp;3</a> are out, with grounding, spatial-understanding and robotics data from my work.</li>
   <li><span class="date">2026.05</span><i class="fas fa-trophy"></i> <a href="https://huggingface.co/papers/2605.27365">LocateAnything</a> is the Hugging Face <strong>#1 Paper of the Day</strong>, with <strong>1M+ downloads</strong> in its first month.</li>
@@ -122,6 +124,16 @@ redirect_from:
   </div>
 
   <div class="fw-card">
+    <a class="fw-media" href="https://arxiv.org/abs/2612.11709"><img src="images/worldground3d.jpg" alt="WorldGround3D teaser" loading="lazy"></a>
+    <div class="fw-body">
+      <div class="fw-tags"><span class="tag tag--new">New</span><span class="tag">arXiv 2026</span><span class="tag tag--blue">1st author</span></div>
+      <h3 class="fw-title"><a href="https://arxiv.org/abs/2612.11709">WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild</a></h3>
+      <p class="fw-desc">One RGB image plus any prompt (category, point, box, appearance, spatial relation, intent, or multi-hop query) in; metric 3D boxes for <strong>every</strong> intended object out, decoded in parallel. Trained on <strong>WorldGround3D-1M</strong>; leads the strongest baseline by <strong>+11.0 ODS</strong> on the 17K-query <strong>WorldGround3D-Bench</strong>, and beats WildDet3D in zero-shot transfer to Argoverse&nbsp;2 and ScanNet.</p>
+      <div class="fw-links"><a href="https://arxiv.org/abs/2612.11709"><i class="fas fa-file-alt"></i> Paper</a><a href="https://huggingface.co/papers/2612.11709"><i class="fas fa-external-link-alt"></i> Hugging Face</a></div>
+    </div>
+  </div>
+
+  <div class="fw-card">
     <a class="fw-media" href="https://arxiv.org/abs/2511.20648"><img src="images/locateanything3d.jpg" alt="LocateAnything3D teaser" loading="lazy"></a>
     <div class="fw-body">
       <div class="fw-tags"><span class="tag">CVPR 2026</span><span class="tag tag--blue">Principal contributor</span></div>
@@ -138,6 +150,16 @@ redirect_from:
       <h3 class="fw-title"><a href="https://arxiv.org/abs/2507.13353">VideoITG: Multimodal Video Understanding with Instructed Temporal Grounding</a></h3>
       <p class="fw-desc">Instruction-conditioned frame selection for Video-LLMs, supervised by <strong>VidThinker</strong>, an agentic annotation workflow. SOTA on VideoMME, MLVU, and LongVideoBench.</p>
       <div class="fw-links"><a href="https://arxiv.org/abs/2507.13353"><i class="fas fa-file-alt"></i> Paper</a></div>
+    </div>
+  </div>
+
+  <div class="fw-card">
+    <a class="fw-media" href="https://arxiv.org/abs/2610.18829"><img src="images/omnicompass.jpg" alt="OmniCompass benchmark overview" loading="lazy"></a>
+    <div class="fw-body">
+      <div class="fw-tags"><span class="tag tag--new">New</span><span class="tag">arXiv 2026</span><span class="tag tag--blue">2nd author</span></div>
+      <h3 class="fw-title"><a href="https://arxiv.org/abs/2610.18829">OmniCompass: A Holistic Benchmark for Omni-Modal Video Grounding and Understanding</a></h3>
+      <p class="fw-desc">Asks <em>when</em>, <em>where</em> and <em>what</em> in one benchmark: temporal grounding, spatial grounding, and QA, on a vision-language track (820 videos) and an audio-visual track (240 videos), with each target given by text or text+image. Across 50 MLLMs, precise spatio-temporal grounding and audio-visual reasoning remain far from solved.</p>
+      <div class="fw-links"><a href="https://arxiv.org/abs/2610.18829"><i class="fas fa-file-alt"></i> Paper</a></div>
     </div>
   </div>
 
@@ -226,6 +248,7 @@ redirect_from:
 
 <h2>Preprints &amp; Technical Reports</h2>
 <ol class="pub-list pub-list--p">
+  <li><strong>Shihao Wang</strong>, Zhiyuan Qi, Xinyu Wei, Yanjun Guo, Pengfei Wang, Xuyang Liu, Zhiding Yu, Lei Zhang. <a href="https://arxiv.org/abs/2612.11709">WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild.</a> <span class="venue">arXiv 2026</span> <span class="tag tag--new">New</span></li>
   <li>Xuyang Liu, <strong>Shihao Wang</strong>, Xinyu Wei, Minghan Li, Zeqing Wang, Zuhao Yang, Zichen Wen, Lei Zhang. <a href="https://arxiv.org/abs/2610.18829">OmniCompass: A Holistic Benchmark for Omni-Modal Video Grounding and Understanding.</a> <span class="venue">arXiv 2026</span></li>
   <li>NVIDIA Nemotron Team. <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf">Nemotron 3.5 Super and Lightning.</a> <span class="venue">Technical Report 2026</span></li>
   <li>Johan Bjorck, Zhiqi Li, Yunze Man, Jing Wang, An-Chieh Cheng, Sifei Liu, <strong>Shihao Wang</strong>, Zhiding Yu, et al. <a href="https://arxiv.org/abs/2606.20905">Vesta: A Generalist Embodied Reasoning Model.</a> <span class="venue">arXiv 2026</span></li>
